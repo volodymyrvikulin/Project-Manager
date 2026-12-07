@@ -17,7 +17,8 @@ const Invitations = () => {
         dispatch(fetchAuthMe());
 
         const socket = getSocket();
-        const handleRefresh = () => {
+        const handleRefresh = (data, ack) => {
+            if (typeof ack === 'function') ack();
             dispatch(fetchAuthMe());
         };
 

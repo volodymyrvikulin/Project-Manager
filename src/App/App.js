@@ -36,7 +36,12 @@ const Layout = ({ children, showMenuButton = true }) => {
         const socket = getSocket();
         socket.emit('join', authData._id);
 
-        const handleInvitationReceived = (data) => {
+        const handleInvitationReceived = (data, ack) => {
+            if (typeof ack === 'function') ack();
+            if (data?._sentAt) {
+                const duration = (Date.now() - data._sentAt).toFixed(2);
+                console.log(`Доставка сповіщення [invitation_received]: ${duration} мс`);
+            }
             dispatch(fetchAuthMe());
             const projectTitle = data?.groupId?.title || 'новий проєкт';
             showToast(`Вас запрошено до проєкту "${projectTitle}"!`, 'invite', {
@@ -45,7 +50,12 @@ const Layout = ({ children, showMenuButton = true }) => {
             });
         };
 
-        const handleInvitationAccepted = (data) => {
+        const handleInvitationAccepted = (data, ack) => {
+            if (typeof ack === 'function') ack();
+            if (data?._sentAt) {
+                const duration = (Date.now() - data._sentAt).toFixed(2);
+                console.log(`Доставка сповіщення [invitation_accepted]: ${duration} мс`);
+            }
             dispatch(fetchGroups());
             showToast(data?.message || 'Користувач прийняв запрошення до вашого проєкту!', 'success');
         };

@@ -147,7 +147,7 @@ const Group = ({
         setValue(task.title);
         setDescription(task.description || '');
         setDuration(task.duration || 1);
-        setEstimateRisk(Boolean(task.pert && Number(task.pert.standardDeviation) > 0));
+        setEstimateRisk(false);
         setOptimisticDuration(task.pert?.optimistic || task.duration || 1);
         setMostLikelyDuration(task.pert?.mostLikely || task.duration || 1);
         setPessimisticDuration(task.pert?.pessimistic || task.duration || 1);
@@ -158,6 +158,7 @@ const Group = ({
 
     const saveTask = (task) => {
         const durationNum = Math.max(1, Number(duration) || 1);
+        const hasExistingPert = task.pert && Number(task.pert.standardDeviation) > 0;
         const updatedTask = {
             ...task,
             title: value,
@@ -179,14 +180,16 @@ const Group = ({
                         variance: standardDeviation ** 2,
                     };
                 })()
-                : {
-                    optimistic: durationNum,
-                    mostLikely: durationNum,
-                    pessimistic: durationNum,
-                    expected: durationNum,
-                    standardDeviation: 0,
-                    variance: 0,
-                },
+                : (hasExistingPert && Number(task.duration) === durationNum
+                    ? task.pert
+                    : {
+                        optimistic: durationNum,
+                        mostLikely: durationNum,
+                        pessimistic: durationNum,
+                        expected: durationNum,
+                        standardDeviation: 0,
+                        variance: 0,
+                    }),
             deadline: deadline ? new Date(deadline).toISOString() : undefined,
             dependencies: dependencies || [],
             assignedTo: assignedTo || null,
@@ -387,7 +390,7 @@ const Group = ({
                 </div>
             </div>
             <MyModal visible={modalTaskVisible} setVisible={setModalTaskVisible}>
-                <AddTaskForm id={group._id} setVisible={setModalTaskVisible} />
+                <AddTaskForm id={group._id} visible={modalTaskVisible} setVisible={setModalTaskVisible} />
             </MyModal>
             <MyModal visible={modalGenerateTasksVisible} setVisible={setModalGenerateTasksVisible}>
                 <GenerateTasksForm id={group._id} setVisible={setModalGenerateTasksVisible} />

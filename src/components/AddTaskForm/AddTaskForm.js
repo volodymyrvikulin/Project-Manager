@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import MyButton from '../ui/button/MyButton';
 import MyInput from '../ui/input/MyInput';
 import MyCheckboxList from '../ui/checkbox/MyCheckboxList';
@@ -8,7 +8,7 @@ import { fetchCreateTask } from '../../redux/slices/groups';
 import { selectGroups } from '../../redux/slices/groups';
 import styles from './AddTaskForm.module.css';
 
-const AddTaskForm = ({ setVisible, id }) => {
+const AddTaskForm = ({ setVisible, id, visible }) => {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [dependencies, setDependencies] = useState([]);
@@ -22,6 +22,21 @@ const AddTaskForm = ({ setVisible, id }) => {
     const dispatch = useDispatch();
     const { groups } = useSelector(selectGroups);
     const group = groups.items.find(g => g._id === id);
+
+    useEffect(() => {
+        if (!visible) {
+            setTitle('');
+            setDescription('');
+            setDependencies([]);
+            setDuration(1);
+            setOptimisticDuration(1);
+            setMostLikelyDuration(1);
+            setPessimisticDuration(1);
+            setEstimateRisk(false);
+            setDeadline('');
+            setAssignedTo('');
+        }
+    }, [visible]);
 
     const addNewTask = (e) => {
         e.preventDefault();
@@ -121,7 +136,17 @@ const AddTaskForm = ({ setVisible, id }) => {
                 <MyButton
                     className={styles.riskButton}
                     type="button"
-                    onClick={() => setEstimateRisk(prev => !prev)}
+                    onClick={() => {
+                        setEstimateRisk(prev => {
+                            const nextState = !prev;
+                            if (nextState && Number(duration) > 0 && Number(optimisticDuration) === 1 && Number(pessimisticDuration) === 1) {
+                                setOptimisticDuration(duration);
+                                setMostLikelyDuration(duration);
+                                setPessimisticDuration(duration);
+                            }
+                            return nextState;
+                        });
+                    }}
                 >
                     {estimateRisk ? 'Сховати оцінки ризику' : 'Оцінити ризики'}
                 </MyButton>

@@ -1,31 +1,38 @@
 .task {
   font-size: 17px;
   display: flex;
-  padding: 14px;
+  padding: 14px 16px;
   margin-top: 8px;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   border: 1px solid #d3dde8;
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: #ffffff;
   transition:
     background-color 0.2s ease,
-    opacity 0.2s ease;
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.task:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .priorityTask {
-  background-color: #e6ecf4;
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
 }
 
 .completedTask {
-  background-color: #e8f5e9;
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
 }
 
 .taskInfo {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 70%;
+  width: 72%;
 }
 
 .taskHeader {
@@ -33,6 +40,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
+  min-height: 38px;
 }
 
 .taskTitleWrapper {
@@ -43,59 +51,297 @@
 }
 
 .taskTitle {
-  font-weight: bold;
-  font-size: 18px;
-  color: #333333;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1e293b;
   word-break: break-word;
   white-space: normal;
   overflow-wrap: break-word;
+  line-height: 1.35;
 }
 
 .completedLabel {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
-  color: #2e7d32;
-  background-color: #c8e6c9;
-  padding: 4px 8px;
-  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #15803d;
+  background-color: #dcfce7;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid #bbf7d0;
 }
 
 .checkIcon {
-  font-size: 14px;
-  color: #2e7d32;
+  font-size: 13px;
+  color: #15803d;
 }
 
+/* Unified Task Details */
 .taskDetails {
   display: flex;
   flex-direction: column;
-  color: #555555;
-  margin-top: 8px;
-  padding: 10px;
-  background-color: #f5f7fa;
-  border-radius: 4px;
+  gap: 12px;
+  color: #334155;
+  margin-top: 10px;
+  padding: 14px 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  animation: fadeIn 0.15s ease-in-out;
 }
 
-.taskDescriptionBlock {
-  font-size: 15px;
-  line-height: 1.45;
-  color: #334155;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detailsDescription {
   background-color: #ffffff;
+  border: 1px solid #e2e8f0;
   border-left: 3px solid #3b82f6;
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  border-radius: 0 4px 4px 0;
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.5;
+  color: #1e293b;
   word-break: break-word;
   white-space: pre-wrap;
 }
 
-.taskDescriptionLabel {
-  font-weight: 600;
-  color: #1e293b;
+.detailsDescLabel {
+  font-weight: 700;
+  color: #2563eb;
   margin-right: 6px;
 }
 
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px 18px;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #475569;
+}
+
+.detailItemIcon {
+  font-size: 15px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.detailLabel {
+  font-weight: 600;
+  color: #334155;
+}
+
+.detailValue {
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.detailItemFull {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.detailItemHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #475569;
+}
+
+/* Badges */
+.tagBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+.badgeSuccess {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+}
+
+.badgeWarning {
+  background-color: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+
+.badgeDanger {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.badgeNeutral {
+  background-color: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.badgeUser {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.dependenciesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dependencyChip {
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 3px 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* PERT Section */
+.pertCard {
+  background-color: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-left: 3px solid #6366f1;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.pertCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4338ca;
+}
+
+.pertCardHeaderIcon {
+  font-size: 16px;
+  color: #6366f1;
+}
+
+.pertMetricsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  font-size: 14px;
+  padding-bottom: 4px;
+}
+
+.pertMetric {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pertMetricValue {
+  font-weight: 700;
+  color: #1e1b4b;
+  font-size: 15px;
+}
+
+.pertMetricHint {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.pertScenariosTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.pertScenariosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.pertScenarioItem {
+  padding: 8px 10px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.scenarioOptimistic {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.scenarioMostLikely {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.scenarioPessimistic {
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.pertScenarioDays {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 1px 0;
+}
+
+.pertScenarioSub {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.pertNoRiskNotice {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Fallback legacy classes */
 .detailLarge {
   font-size: 16px;
   margin-top: 2px;
@@ -106,22 +352,17 @@
   margin-top: 2px;
 }
 
-.taskDetails span:empty:before,
-.taskDetails span:contains("Не вказано"):before {
-  content: "—";
-  color: #999999;
-}
-
 .taskButtons {
   display: flex;
   gap: 6px;
-  width: 25%;
+  width: 26%;
   justify-content: flex-end;
+  margin-top: 2px;
 }
 
 .iconButton {
   position: relative;
-  padding: 9px;
+  padding: 8px;
   background: none;
   border: none;
   cursor: pointer;
@@ -130,7 +371,8 @@
   justify-content: center;
   border-radius: 6px;
   transition: background-color 0.2s ease;
-  min-width: 44px;
+  min-width: 40px;
+  min-height: 40px;
 }
 
 .iconButton:hover {
@@ -138,13 +380,13 @@
 }
 
 .iconButton svg {
-  font-size: 21px;
-  color: #333333;
-  transition: color 0.3s ease-in-out;
+  font-size: 20px;
+  color: #475569;
+  transition: color 0.2s ease-in-out;
 }
 
 .iconButton:hover svg {
-  color: #4a90e2;
+  color: #2563eb;
 }
 
 .iconButton:hover .tooltip {
@@ -159,7 +401,7 @@
   bottom: 125%;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #333333;
+  background-color: #1e293b;
   color: white;
   padding: 5px 8px;
   border-radius: 4px;
@@ -172,18 +414,22 @@
 }
 
 .activeIcon {
-  color: #4a90e2 !important;
+  color: #2563eb !important;
 }
 
 .activeDetailsIcon {
-  color: #4a90e2 !important;
+  color: #2563eb !important;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .task {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .taskInfo {
+    width: 100%;
   }
 
   .taskButtons {
@@ -191,26 +437,11 @@
     justify-content: flex-start;
     gap: 6px;
     width: 100%;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 8px;
   }
 
   .taskTitle {
     font-size: 16px;
-  }
-
-  .detailLarge {
-    font-size: 14px;
-  }
-
-  .detailSmall {
-    font-size: 12px;
-  }
-
-  .completedLabel {
-    font-size: 13px;
-    padding: 4px 6px;
-  }
-
-  .checkIcon {
-    font-size: 12px;
   }
 }
